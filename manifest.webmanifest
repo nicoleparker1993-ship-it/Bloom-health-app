@@ -1,0 +1,11 @@
+{
+  "name": "Bloom — Your journey. Your pace.",
+  "short_name": "Bloom",
+  "description": "A gentle personal wellness tracker.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff9f8",
+  "theme_color": "#fff9f8",
+  "icons": [{"src":"./icons/bloom.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
