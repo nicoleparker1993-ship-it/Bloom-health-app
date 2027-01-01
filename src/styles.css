@@ -304,3 +304,34 @@ html,body,button,input,select,textarea{font-family:var(--body-font)}
 .meal-add{display:block;width:100%;border:0;border-top:1px solid #f2e8ed;background:transparent;color:#a34f82;text-align:left;font:700 11px inherit;padding:12px 0 1px;margin-top:10px;cursor:pointer}
 .meal-card .food-entry{padding:11px 0}
 @media(max-width:390px){.meal-card{padding:13px}.meal-card-head h3{font-size:15px}}
+
+/* My Day: give each meal legend category its own clear, full-width row */
+.meal-breakdown .meal-legend{
+  grid-template-columns:minmax(0,1fr);
+  gap:13px;
+  min-width:0;
+  width:100%;
+  padding-top:18px;
+}
+.meal-breakdown .meal-legend-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  font-size:13px;
+  line-height:1.35;
+}
+.meal-breakdown .meal-legend-row span{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  white-space:nowrap;
+}
+.meal-breakdown .meal-legend-row strong{
+  flex:0 0 auto;
+  white-space:nowrap;
+  font-size:12px;
+  font-variant-numeric:tabular-nums;
+}
