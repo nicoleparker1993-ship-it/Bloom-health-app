@@ -269,3 +269,38 @@ html,body,button,input,select,textarea{font-family:var(--body-font)}
 .day-date-picker span{font-size:9px;letter-spacing:1.3px;font-weight:850;color:#a34f82}
 .day-date-picker input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#342536;font:700 14px inherit;padding:0}
 @media(max-width:390px){.day-date-control{gap:5px}.day-date-control>button{padding:9px 11px}.day-date-picker{padding:8px}}
+/* My Day meal breakdown and editable food diary */
+.meal-breakdown{display:grid;grid-template-columns:minmax(130px, .9fr) minmax(135px,1fr);align-items:center;gap:16px;padding:12px 0 17px}
+.meal-pie{width:min(38vw,170px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 8px 24px rgba(190,105,149,.12)}
+.meal-pie:before{content:"";position:absolute;inset:23%;border-radius:50%;background:#fff;box-shadow:inset 0 1px 5px rgba(80,50,70,.06)}
+.meal-pie>div{position:relative;display:grid;text-align:center;gap:2px}
+.meal-pie strong{font-size:clamp(19px,5vw,27px);font-variant-numeric:tabular-nums}
+.meal-pie span{font-size:9px;color:var(--muted)}
+.meal-legend{display:grid;gap:12px}
+.meal-legend-row{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:11px}
+.meal-legend-row span{display:flex;align-items:center;gap:7px}
+.meal-legend-row i{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.food-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #f4edef}
+.food-entry:last-child{border:0}
+.food-entry-info{display:grid;gap:3px;min-width:0}
+.food-entry-info strong{font-size:13px;overflow-wrap:anywhere}
+.food-entry-info small{font-size:10px}
+.food-entry-kcal{font-size:11px;color:var(--muted)}
+.food-entry-actions{display:flex;gap:6px;flex:none}
+.food-entry-actions .secondary{padding:8px 10px;font-size:10px}
+@media(max-width:390px){.meal-breakdown{grid-template-columns:1fr 1fr;gap:10px}.food-entry{align-items:flex-start}.food-entry-actions{flex-direction:column}}
+
+/* My Day: meal-by-meal food diary */
+.meal-timeline{display:grid;gap:12px;margin:0 0 22px}
+.meal-card{background:rgba(255,250,252,.94);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:15px 16px;box-shadow:0 8px 24px rgba(91,43,76,.055)}
+.meal-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid #f2e8ed}
+.meal-card-head>div:first-child{display:grid;grid-template-columns:10px auto;column-gap:8px;align-items:center}
+.meal-card-head h3{margin:0;font-size:16px}
+.meal-card-head small{grid-column:2;color:var(--muted);font-size:10px;margin-top:2px}
+.meal-card-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.meal-card-total{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meal-card-total small{font-size:10px;color:var(--muted);font-weight:600}
+.meal-empty{font-size:12px;color:var(--muted);margin:12px 0 4px}
+.meal-add{display:block;width:100%;border:0;border-top:1px solid #f2e8ed;background:transparent;color:#a34f82;text-align:left;font:700 11px inherit;padding:12px 0 1px;margin-top:10px;cursor:pointer}
+.meal-card .food-entry{padding:11px 0}
+@media(max-width:390px){.meal-card{padding:13px}.meal-card-head h3{font-size:15px}}
