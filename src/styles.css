@@ -261,3 +261,11 @@ html,body,button,input,select,textarea{font-family:var(--body-font)}
 .home-calorie-summary span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#806e7e;font-weight:700}
 .meal-dot{width:9px;height:9px;border-radius:50%;background:var(--meal-color)}
 .home-chart-note{font-size:12px;line-height:1.5;color:#927d8e;text-align:center;margin:18px 5px 0}
+
+/* My Day date selector — supports planning meals on future dates */
+.day-date-control{display:flex;align-items:center;gap:8px;margin:14px 0 16px}
+.day-date-control>button{flex:0 0 auto;min-height:42px}
+.day-date-picker{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-radius:17px;background:rgba(255,248,251,.9);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 20px rgba(85,35,76,.08)}
+.day-date-picker span{font-size:9px;letter-spacing:1.3px;font-weight:850;color:#a34f82}
+.day-date-picker input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#342536;font:700 14px inherit;padding:0}
+@media(max-width:390px){.day-date-control{gap:5px}.day-date-control>button{padding:9px 11px}.day-date-picker{padding:8px}}
