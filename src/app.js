@@ -58,7 +58,7 @@
       return `<div class="entry"><span>${m}</span><strong>${value} kcal</strong></div>`;
     }).join('');
     const diary=dayLogs('food').length ? dayLogs('food').map(x=>`<div class="entry"><span><strong>${escapeHTML(x.name)}</strong><br><small class="muted">${escapeHTML(x.serving||'')}${x.meal?' · '+x.meal:''}</small></span><strong>${x.calories||0} kcal</strong></div>`).join('') : '<div class="empty">Nothing logged yet. Add a meal whenever you are ready.</div>';
-    return `${header()}<main class="page">${pageHead('Nourish yourself','My Day',fmt(selectedDate))}
+    return `${header()}<main class="page">${pageHead('Nourish yourself','My Day',fmt(selectedDate))}<div class="day-date-control"><button class="secondary" data-action="prevday" aria-label="Previous day">‹</button><label class="day-date-picker"><span>VIEW OR PLAN</span><input type="date" data-selected-date value="${selectedDate}" aria-label="Choose day to view or plan meals"></label><button class="secondary" data-action="nextday" aria-label="Next day">›</button><button class="secondary" data-action="today">Today</button></div>
       <div class="card nutrition-card">
         <div class="row"><h3>Today's calories</h3><span class="small muted">Daily target ${goal.toLocaleString()} kcal</span></div>
         <div class="progress-ring" style="--pct:${pct}"><div><strong>${eaten.toLocaleString()}</strong><span>kcal eaten</span></div></div>
