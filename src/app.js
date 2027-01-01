@@ -21,22 +21,7 @@
   const section=(title,action,label)=>`<div class="section-title"><span>${title}</span>${action?`<button class="pill" data-action="${action}">${label||'＋ Add'}</button>`:''}</div>`;
   const stat=(value,label)=>`<div class="stat"><strong>${value}</strong><span>${label}</span></div>`;
   const entries=(type,limit=12)=>{const arr=data.logs.filter(x=>x.type===type).slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,limit);return arr.length?arr.map(x=>`<div class="entry"><span>${escapeHTML(x.name||x.activity||x.amount+' ml'||x.status||'Entry')}<br><small class="muted">${fmt(x.date)}${x.meal?' · '+escapeHTML(x.meal):''}</small></span><strong>${x.calories?x.calories+' kcal':x.amount?x.amount+' ml':x.duration?x.duration+' min':x.status?escapeHTML(x.status):''}</strong></div>`).join(''):'<div class="empty">Your entries will appear here.</div>'};
-  function home(){
-    const hour=new Date().getHours(),greeting=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
-    const d=today();
-    const food=total('food','calories',d),water=total('water','amount',d),moves=dayLogs('movement',d).length;
-    return `${header()}<main class="page">
-      <div class="eyebrow">A little space for you</div>
-      <h1 class="home-greeting">${greeting}${data.profile.name?', '+escapeHTML(data.profile.name):''} <span style="color:var(--pink)">♡</span></h1>
-      <p class="soft-copy">Small steps count. You're doing just fine.</p>
-      <div class="home-art"><h2>Your journey.<br>Your pace.</h2><p>There is no perfect way to bloom.</p></div>
-      <div class="home-note">A little space to look after you, one day at a time. ✿</div>
-      <div class="section-title"><span>A little check-in</span><span class="small muted">Today</span></div>
-      <div class="card"><div class="stats">${stat(food.toLocaleString(),'kcal logged')}${stat((water/1000).toFixed(1)+'L','water')}${stat(moves,'movement sessions')}</div><p class="notice" style="margin:12px 2px 0">A gentle snapshot of your day. You can add to it whenever you're ready.</p></div>
-      <div class="section-title"><span>Make a little space for you</span></div>
-      <div class="tracker-list">${[['day','▦','My day','See your daily overview'],['food','◉','Food & nutrition','Meals and nourishment'],['water','♧','Water','Keep track of your sips'],['movement','↗','Movement','Any movement counts'],['care','✳','My care','Your medication routine']].map(([p,i,n,s])=>`<button class="tracker-link" data-page="${p}"><span class="tracker-icon">${i}</span><span><strong>${n}</strong><small>${s}</small></span><span class="arrow">›</span></button>`).join('')}</div>
-    </main>`
-  }
+  function home(){const hour=new Date().getHours(),greeting=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';return `${header()}<main class="page"><div class="eyebrow">A little space for you</div><h1 class="home-greeting">${greeting}${data.profile.name?', '+escapeHTML(data.profile.name):''} <span style="color:var(--pink)">♡</span></h1><p class="soft-copy">Small steps count. You're doing just fine.</p><div class="home-art"><h2>Your journey.<br>Your pace.</h2><p>There is no perfect way to bloom.</p></div><div class="home-note">A little space to look after you, one day at a time. ✿</div></main>`}
   function calendar(){return `<div class="calendar">${weekDates().map(d=>`<button class="daypick ${d===selectedDate?'active':''}" data-date="${d}">${shortDay(d)}<b>${dateObj(d).getDate()}</b></button>`).join('')}</div>`}
   function dailyOverview(){return `<div class="card"><div class="row"><h3>Daily overview</h3><span class="small muted">A snapshot, not a score</span></div><div class="stats">${stat(total('food','calories').toLocaleString(),'kcal logged')}${stat((total('water','amount')/1000).toFixed(1)+'L','water')}${stat(dayLogs('movement').length,'movement sessions')}</div></div>`}
   function dayPage(){return `${header()}<main class="page"><div class="eyebrow">Your daily space</div><h1 class="page-title">My day</h1><div class="row"><button class="secondary" data-action="prevday">←</button><b style="font-size:13px">${fmt(selectedDate)}</b><button class="secondary" data-action="nextday">→</button><button class="secondary" data-action="today">Today</button></div>${calendar()}${dailyOverview()}${section("Today's entries")}<div class="tracker-list">${[['food','◉','Food & nutrition'],['water','♧','Water'],['movement','↗','Movement'],['medication','✳','Medication']].map(([t,i,n])=>`<button class="tracker-link" data-page="${t==='medication'?'care':t}"><span class="tracker-icon">${i}</span><span><strong>${n}</strong><small>${dayLogs(t).length} ${dayLogs(t).length===1?'entry':'entries'} today</small></span><span class="arrow">›</span></button>`).join('')}</div></main>`}
