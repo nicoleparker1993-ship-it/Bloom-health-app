@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bloom-refined-typography-v3';
+const CACHE_NAME = 'bloom-unified-journey-v4';
 const FILES = ['./','./index.html','./src/styles.css','./src/app.js','./manifest.webmanifest','./icons/bloom.svg','./assets/bloom-texture-highres.webp','./assets/bloom-texture-square.jpg'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
