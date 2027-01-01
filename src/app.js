@@ -24,23 +24,20 @@
   const stat=(value,label)=>`<div class="stat"><strong>${value}</strong><span>${label}</span></div>`;
   const entries=(type,limit=12)=>{const arr=data.logs.filter(x=>x.type===type).slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,limit);return arr.length?arr.map(x=>`<div class="entry"><span>${escapeHTML(x.name||x.activity||x.amount+' ml'||x.status||'Entry')}<br><small class="muted">${fmt(x.date)}${x.meal?' · '+escapeHTML(x.meal):''}</small></span><strong>${x.calories?x.calories+' kcal':x.amount?x.amount+' ml':x.duration?x.duration+' min':x.status?escapeHTML(x.status):''}</strong></div>`).join(''):'<div class="empty">Your entries will appear here.</div>'};
   function home(){
-    const hour=new Date().getHours(),greeting=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
-    const d=today(), meals=['Breakfast','Lunch','Dinner','Snack'];
-    const colors={Breakfast:'#f2a05e',Lunch:'#e66b9f',Dinner:'#a879d8',Snack:'#83bfae'};
-    const breakdown=meals.map(meal=>({meal,calories:dayLogs('food',d).filter(x=>(x.meal||'Snack')===meal).reduce((n,x)=>n+(Number(x.calories)||0),0)}));
-    const eaten=breakdown.reduce((n,x)=>n+x.calories,0);
-    let cursor=0;
-    const slices=breakdown.filter(x=>x.calories>0).map(x=>{const from=cursor;cursor+=x.calories/eaten*100;return `${colors[x.meal]} ${from}% ${cursor}%`;});
-    const chart=slices.length?`conic-gradient(${slices.join(',')})`:'conic-gradient(#f2dce7 0% 100%)';
+    const eaten=total('food','calories',today());
+    const goal=Number(data.profile.calorieGoal)||1800;
+    const pct=Math.max(0,Math.min(100,Math.round(eaten/goal*100)));
+    const remaining=Math.max(0,goal-eaten);
+    const chart=`conic-gradient(#e66b9f 0% ${pct}%, #f2dce7 ${pct}% 100%)`;
     return `${header()}<main class="page home-page">
       <div class="eyebrow">A little space for you</div>
-      <h1 class="home-greeting">${greeting}${data.profile.name?', '+escapeHTML(data.profile.name):''}<span class="greeting-heart" aria-hidden="true">♡</span></h1>
+      <h1 class="home-greeting">Hello Nicole</h1>
       <p class="soft-copy home-copy">Your day, at a glance.</p>
       <section class="home-calorie-card">
-        <div class="home-calorie-head"><div><span class="home-chart-kicker">TODAY'S FOOD</span><h2>Meal breakdown</h2></div><button class="text-link" data-page="day">My Day <span>›</span></button></div>
-        <div class="meal-donut-wrap"><div class="meal-donut" style="--meal-chart:${chart}"><div class="meal-donut-center"><strong>${eaten.toLocaleString()}</strong><span>kcal eaten</span></div></div></div>
-        <div class="meal-legend">${breakdown.map(x=>`<div class="meal-legend-item"><span class="meal-dot" style="--meal-color:${colors[x.meal]}"></span><span>${x.meal}</span><strong>${x.calories.toLocaleString()} kcal</strong></div>`).join('')}</div>
-        ${eaten?`<p class="home-chart-note">Your calories are grouped by meal and update whenever you log food.</p>`:`<p class="home-chart-note">Your meal chart will fill in as you add breakfast, lunch, dinner or snacks in My Day.</p>`}
+        <div class="home-calorie-head"><div><span class="home-chart-kicker">YOUR DAILY INTAKE</span><h2>Calories today</h2></div><button class="text-link" data-page="day">My Day <span>›</span></button></div>
+        <div class="meal-donut-wrap"><div class="meal-donut" style="--meal-chart:${chart}"><div class="meal-donut-center"><strong>${eaten.toLocaleString()}</strong><span>kcal consumed</span></div></div></div>
+        <div class="home-calorie-summary"><div><strong>${goal.toLocaleString()}</strong><span>Daily target</span></div><div><strong>${remaining.toLocaleString()}</strong><span>${eaten>goal?'Over target':'Remaining'}</span></div></div>
+        <p class="home-chart-note">Your total updates automatically as you add food in My Day.</p>
       </section>
     </main>`
   }
