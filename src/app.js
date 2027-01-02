@@ -37,7 +37,7 @@
       <section class="home-calorie-card">
         <div class="home-calorie-head"><div><span class="home-chart-kicker">YOUR DAILY INTAKE</span><h2>Calories today</h2></div><button class="text-link" data-page="day">My Day <span>›</span></button></div>
         <div class="meal-donut-wrap"><div class="meal-donut" style="--meal-chart:${chart}"><div class="meal-donut-center"><strong>${eaten.toLocaleString()}</strong><span>kcal consumed</span></div></div></div>
-        <div class="home-calorie-summary home-calorie-summary-three"><div><strong>${goal.toLocaleString()}</strong><span>Daily target</span></div><div><strong>${remaining.toLocaleString()}</strong><span>${eaten>goal?'Over target':'Remaining'}</span></div><div><strong>${burned.toLocaleString()}</strong><span>Calories burned</span></div></div>
+        <div class="home-calorie-summary home-calorie-summary-three"><div><strong>${goal.toLocaleString()}</strong><span>Daily<br>target</span></div><div><strong>${remaining.toLocaleString()}</strong><span>Calories<br>${eaten>goal?'over target':'remaining'}</span></div><div><strong>${burned.toLocaleString()}</strong><span>Calories<br>burned</span></div></div>
         <p class="home-chart-note">Food intake and exercise are tracked separately. Calories burned do not increase your food allowance.</p>
       </section>
     </main>`

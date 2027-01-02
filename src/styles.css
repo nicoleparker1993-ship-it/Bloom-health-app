@@ -409,3 +409,30 @@ html,body,button,input,select,textarea{font-family:var(--body-font)}
 .home-calorie-summary-three strong{font-size:clamp(17px,4.5vw,23px)}
 .home-calorie-summary-three span{font-size:10px;line-height:1.25}
 @media(max-width:360px){.home-calorie-summary-three{gap:4px}.home-calorie-summary-three strong{font-size:16px}.home-calorie-summary-three span{font-size:9px}}
+
+/* Keep all three Home summary labels on one consistent line */
+.home-calorie-summary-three>div{
+  min-height:82px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.home-calorie-summary-three span{
+  white-space:nowrap;
+  font-size:clamp(8px,2.25vw,10px);
+  letter-spacing:.045em;
+  line-height:1.2;
+}
+
+/* Home summary labels use matching, intentional two-line layouts */
+.home-calorie-summary-three span{
+  white-space:normal;
+  min-height:2.4em;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  line-height:1.2;
+  font-size:clamp(9px,2.5vw,11px);
+}
