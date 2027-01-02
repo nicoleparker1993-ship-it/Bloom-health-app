@@ -402,3 +402,10 @@ html,body,button,input,select,textarea{font-family:var(--body-font)}
 .recent-food-info small,.recent-food-info span{font-size:10px;color:var(--muted)}
 .recent-add-button{flex:none;border:0;border-radius:12px;padding:9px 11px;background:#f8eaf1;color:#a14f79;font-size:11px;font-weight:750}
 @media(max-width:390px){.recent-food-entry{align-items:flex-start}.recent-add-button{padding:8px 9px;font-size:10px}}
+
+/* Home calorie summary: include activity calories without changing the food target */
+.home-calorie-summary-three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.home-calorie-summary-three>div{min-width:0}
+.home-calorie-summary-three strong{font-size:clamp(17px,4.5vw,23px)}
+.home-calorie-summary-three span{font-size:10px;line-height:1.25}
+@media(max-width:360px){.home-calorie-summary-three{gap:4px}.home-calorie-summary-three strong{font-size:16px}.home-calorie-summary-three span{font-size:9px}}

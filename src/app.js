@@ -25,6 +25,7 @@
   const entries=(type,limit=3)=>{const arr=data.logs.map((x,i)=>({x,i})).filter(({x})=>x.type===type).sort((a,b)=>b.x.date.localeCompare(a.x.date)||b.i-a.i).slice(0,limit);return arr.length?arr.map(({x,i})=>`<div class="recent-food-entry"><div class="recent-food-info"><strong>${escapeHTML(x.name||'Food')}</strong><small>${escapeHTML(x.serving||'')}${x.meal?' · '+escapeHTML(x.meal):''}</small><span>${fmt(x.date)} · ${Number(x.calories)||0} kcal</span></div><button class="recent-add-button" data-action="repeatfood" data-index="${i}">＋ Add again</button></div>`).join(''):'<div class="empty">Your entries will appear here.</div>'};
   function home(){
     const eaten=total('food','calories',today());
+    const burned=total('movement','calories',today());
     const goal=Number(data.profile.calorieGoal)||1800;
     const pct=Math.max(0,Math.min(100,Math.round(eaten/goal*100)));
     const remaining=Math.max(0,goal-eaten);
@@ -36,8 +37,8 @@
       <section class="home-calorie-card">
         <div class="home-calorie-head"><div><span class="home-chart-kicker">YOUR DAILY INTAKE</span><h2>Calories today</h2></div><button class="text-link" data-page="day">My Day <span>›</span></button></div>
         <div class="meal-donut-wrap"><div class="meal-donut" style="--meal-chart:${chart}"><div class="meal-donut-center"><strong>${eaten.toLocaleString()}</strong><span>kcal consumed</span></div></div></div>
-        <div class="home-calorie-summary"><div><strong>${goal.toLocaleString()}</strong><span>Daily target</span></div><div><strong>${remaining.toLocaleString()}</strong><span>${eaten>goal?'Over target':'Remaining'}</span></div></div>
-        <p class="home-chart-note">Your total updates automatically as you add food in My Day.</p>
+        <div class="home-calorie-summary home-calorie-summary-three"><div><strong>${goal.toLocaleString()}</strong><span>Daily target</span></div><div><strong>${remaining.toLocaleString()}</strong><span>${eaten>goal?'Over target':'Remaining'}</span></div><div><strong>${burned.toLocaleString()}</strong><span>Calories burned</span></div></div>
+        <p class="home-chart-note">Food intake and exercise are tracked separately. Calories burned do not increase your food allowance.</p>
       </section>
     </main>`
   }
