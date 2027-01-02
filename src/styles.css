@@ -335,3 +335,70 @@ html,body,button,input,select,textarea{font-family:var(--body-font)}
   font-size:12px;
   font-variant-numeric:tabular-nums;
 }
+
+/* Activity page — visual movement dashboard */
+.activity-page{padding-bottom:120px}
+.activity-summary-card{margin:18px 0 13px;padding:22px 20px 17px;border-radius:27px;background:linear-gradient(135deg,rgba(255,247,250,.97),rgba(255,232,224,.96) 52%,rgba(238,226,249,.97));border:1px solid rgba(255,255,255,.85);box-shadow:0 14px 34px rgba(93,54,83,.11);overflow:hidden;position:relative}
+.activity-summary-heading{display:flex;align-items:center;justify-content:space-between}
+.activity-kicker{font-size:9px;letter-spacing:1.8px;font-weight:850;color:#a34e7b}
+.activity-summary-heading h2{font:600 25px var(--display-font,Georgia,serif);color:#493344;margin:5px 0 0}
+.activity-flower{font-size:47px;line-height:1;color:rgba(192,105,151,.5);transform:rotate(12deg)}
+.activity-summary-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.activity-summary-stat{min-width:0;padding:14px 13px 13px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);border-radius:18px;display:grid;gap:3px}
+.activity-stat-icon{font-size:18px;color:#b15d8b}
+.activity-summary-stat strong{font:600 32px var(--display-font,Georgia,serif);letter-spacing:-1px;color:#51384e;line-height:1.1}
+.activity-summary-stat small{font-size:10px;color:#8b7587;line-height:1.35}
+.activity-summary-foot{margin-top:13px;text-align:right;font-size:10px;color:#8b7184}
+.activity-add-button{width:100%;display:flex;align-items:center;gap:12px;padding:14px 15px;border:1px solid rgba(255,255,255,.85);border-radius:19px;background:linear-gradient(115deg,rgba(255,255,255,.96),rgba(255,245,250,.96));box-shadow:0 7px 22px rgba(85,57,72,.06);color:#493746;text-align:left}
+.activity-add-plus{width:39px;height:39px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#e98ab4,#b8a5d8);color:white;font-size:25px}
+.activity-add-button>span:nth-child(2){display:grid;gap:3px;flex:1}
+.activity-add-button strong{font-size:13px}
+.activity-add-button small{font-size:10px;color:#8b7b88}
+.activity-add-arrow{font-size:23px;color:#b28aa4}
+.activity-list-card{padding:5px 15px;background:rgba(255,255,255,.95);border:1px solid #f0e8e9;border-radius:21px;box-shadow:0 5px 20px rgba(85,57,72,.025)}
+.activity-entry{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid #f3ebef}
+.activity-entry:last-child{border-bottom:0}
+.activity-entry-icon{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#f7e2ec,#eee7f8);color:#9b5b86;font-size:23px}
+.activity-entry:nth-child(2n) .activity-entry-icon{background:linear-gradient(145deg,#fff0e6,#f7e3ed);color:#b87972}
+.activity-entry-main{display:grid;gap:4px;min-width:0;flex:1}
+.activity-entry-main strong{font-size:13px;color:#493746}
+.activity-entry-main span{font-size:10px;line-height:1.35;color:#938391;overflow-wrap:anywhere}
+.activity-entry-calories{display:grid;gap:2px;text-align:right;flex:none}
+.activity-entry-calories strong{font-size:14px;color:#a65380;font-variant-numeric:tabular-nums}
+.activity-entry-calories span{font-size:9px;color:#938391}
+.activity-empty{min-height:135px;display:grid;align-content:center;justify-items:center;gap:6px;text-align:center;padding:20px}
+.activity-empty>span{font-size:27px;color:#c17ba0}
+.activity-empty strong{font-size:12px;color:#6d596b}
+.activity-empty small{font-size:10px;color:#9a8d98}
+.activity-week-card{padding:17px 15px 13px;background:rgba(255,255,255,.95);border:1px solid #f0e8e9;border-radius:21px;box-shadow:0 5px 20px rgba(85,57,72,.025)}
+.activity-week-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:13px;border-bottom:1px solid #f3ebef}
+.activity-week-summary>div{display:grid;gap:3px}
+.activity-week-summary strong{font:600 25px var(--display-font,Georgia,serif);color:#51384e}
+.activity-week-summary span{font-size:9px;line-height:1.3;color:#938391}
+.activity-week-chart{height:145px;display:flex;align-items:flex-end;gap:7px;padding:14px 1px 0}
+.activity-week-day{height:100%;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
+.activity-week-day strong{font-size:8px;color:#927c8d;font-weight:650;font-variant-numeric:tabular-nums}
+.activity-week-day i{display:block;width:min(70%,30px);min-height:3px;border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,#e985b2,#b7a5d9 80%,#f1b39b)}
+.activity-week-day span{font-size:9px;color:#918391}
+.activity-week-note{margin:10px 2px 0;font-size:9px;line-height:1.45;color:#9a8d98}
+.activity-calorie-note{display:flex;align-items:flex-start;gap:11px;margin:17px 0 6px;padding:14px 15px;border-radius:18px;background:linear-gradient(120deg,#f4eaf4,#f9e9ed);border:1px solid rgba(255,255,255,.8)}
+.activity-note-icon{font-size:21px;color:#a45b85;line-height:1.1}
+.activity-calorie-note strong{display:block;font-size:11px;color:#684b62;line-height:1.4}
+.activity-calorie-note p{margin:4px 0 0;font-size:10px;line-height:1.5;color:#887487}
+.activity-calorie-picture{margin-top:16px;padding:0 15px 13px;border-radius:19px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.8)}
+.activity-calorie-picture .section-title{margin:15px 0 8px;font-size:14px}
+.activity-calorie-row,.activity-net-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f2eaee;font-size:11px;color:#807481}
+.activity-calorie-row strong{font-size:12px;color:#4c3c4b;font-variant-numeric:tabular-nums}
+.activity-calorie-row .activity-burn-value{color:#a65380}
+.activity-net-row{border:0;padding:12px 0 2px;color:#5b4056;font-weight:750}
+.activity-net-row strong{font-size:17px;color:#8e4e79;font-variant-numeric:tabular-nums}
+@media(max-width:390px){.activity-summary-card{padding:19px 16px}.activity-summary-stat{padding:12px 10px}.activity-summary-stat strong{font-size:29px}.activity-entry{gap:8px}.activity-entry-icon{width:39px;height:39px}}
+
+/* Recent food history: compact three-item list with one-tap repeat */
+.recent-food-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid rgba(115,76,104,.12)}
+.recent-food-entry:last-child{border-bottom:0}
+.recent-food-info{display:grid;gap:3px;min-width:0}
+.recent-food-info strong{font-size:13px;overflow-wrap:anywhere}
+.recent-food-info small,.recent-food-info span{font-size:10px;color:var(--muted)}
+.recent-add-button{flex:none;border:0;border-radius:12px;padding:9px 11px;background:#f8eaf1;color:#a14f79;font-size:11px;font-weight:750}
+@media(max-width:390px){.recent-food-entry{align-items:flex-start}.recent-add-button{padding:8px 9px;font-size:10px}}
